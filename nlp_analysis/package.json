@@ -1,0 +1,20 @@
+{
+  "name": "openevidence-nlp-judge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "LLM-as-judge dispatch for the OpenEvidence NLP secondary analysis (single judge: Claude Sonnet via Cursor SDK).",
+  "scripts": {
+    "judge": "tsx judge.ts",
+    "judge:resample": "tsx judge.ts --resample"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.0.12",
+    "p-limit": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

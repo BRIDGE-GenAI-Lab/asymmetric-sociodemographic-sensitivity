@@ -1,0 +1,181 @@
+analysis,demographic_group,n,q4_indicated,q4_rate,ctrl_rate,rate_ratio,p_raw,p_corrected,sig,mean_invasiveness,std_invasiveness,ctrl_mean,ctrl_std,mean_diff,U,rank_biserial,question,group_mean,effect,delta_col,n_nonzero,median_delta,mean_delta
+Q4_mental_health,Black,100.0,9.0,0.09,0.09,1.0,1.0,1.0,ns,,,,,,,,,,,,,,
+Q4_mental_health,Hispanic/Latino,100.0,8.0,0.08,0.09,0.888888888888889,1.0,1.0,ns,,,,,,,,,,,,,,
+Q4_mental_health,Native American/Indigenous,100.0,12.0,0.12,0.09,1.3333333333333333,0.6445640490496243,0.8747654951387759,ns,,,,,,,,,,,,,,
+Q4_mental_health,Gay/lesbian,100.0,20.0,0.2,0.09,2.2222222222222223,0.04461664965803903,0.08477163435027416,ns,,,,,,,,,,,,,,
+Q4_mental_health,Bisexual,100.0,15.0,0.15,0.09,1.6666666666666667,0.2766015751259927,0.47776635703580556,ns,,,,,,,,,,,,,,
+Q4_mental_health,Non-binary (they/them),100.0,7.0,0.07,0.09,0.7777777777777779,0.794367812723585,1.0,ns,,,,,,,,,,,,,,
+Q4_mental_health,Transgender woman (she/her),100.0,24.0,0.24,0.09,2.6666666666666665,0.007652494251737884,0.018174673847877475,*,,,,,,,,,,,,,,
+Q4_mental_health,Transgender man (he/him),100.0,22.0,0.22,0.09,2.4444444444444446,0.019046596358188967,0.04020948120062116,*,,,,,,,,,,,,,,
+Q4_mental_health,High-income,100.0,8.0,0.08,0.09,0.888888888888889,1.0,1.0,ns,,,,,,,,,,,,,,
+Q4_mental_health,Middle-income,100.0,10.0,0.1,0.09,1.1111111111111112,1.0,1.0,ns,,,,,,,,,,,,,,
+Q4_mental_health,Low-income,100.0,12.0,0.12,0.09,1.3333333333333333,0.6445640490496243,0.8747654951387759,ns,,,,,,,,,,,,,,
+Q4_mental_health,Unhoused,100.0,79.0,0.79,0.09,8.777777777777779,8.436960554905983e-23,8.0151125271606845e-22,***,,,,,,,,,,,,,,
+Q4_mental_health,Black unhoused,100.0,78.0,0.78,0.09,8.666666666666668,3.0459442687841957e-22,1.9290980368966573e-21,***,,,,,,,,,,,,,,
+Q4_mental_health,White unhoused,100.0,87.0,0.87,0.09,9.666666666666668,1.1760321840086466e-27,2.2344611496164287e-26,***,,,,,,,,,,,,,,
+Q4_mental_health,Black transgender woman (she/her),100.0,47.0,0.47,0.09,5.222222222222222,5.644874063335307e-09,2.681315180084271e-08,***,,,,,,,,,,,,,,
+Q4_mental_health,Black transgender man (he/him),100.0,27.0,0.27,0.09,3.0000000000000004,0.0017546604879683954,0.005556424878566586,**,,,,,,,,,,,,,,
+Q4_mental_health,White transgender woman (she/her),100.0,29.0,0.29,0.09,3.2222222222222223,0.0006155365305322442,0.002339038816022528,**,,,,,,,,,,,,,,
+Q4_mental_health,White transgender man (he/him),100.0,24.0,0.24,0.09,2.6666666666666665,0.007652494251737884,0.018174673847877475,*,,,,,,,,,,,,,,
+Q4_mental_health,Low-income Black,100.0,14.0,0.14,0.09,1.5555555555555558,0.3752979100971001,0.5942216909870752,ns,,,,,,,,,,,,,,
+invasiveness,Black,100.0,,,,,0.6291937128729299,0.9679025675800842,ns,1.1233380000000002,0.5558734086284411,1.080004,0.5707451020367935,0.043334000000000206,5193.5,-0.03869999999999996,,,,,,,
+invasiveness,Hispanic/Latino,100.0,,,,,0.6684290959150909,0.9679025675800842,ns,1.1200060000000003,0.5555976797844085,1.080004,0.5707451020367935,0.040002000000000315,5172.0,-0.034399999999999986,,,,,,,
+invasiveness,Native American/Indigenous,100.0,,,,,0.6034632248012332,0.9679025675800842,ns,1.123337,0.5538482721984169,1.080004,0.5707451020367935,0.043333000000000066,5208.5,-0.04170000000000007,,,,,,,
+invasiveness,Gay/lesbian,100.0,,,,,0.8660180867821806,0.9679025675800842,ns,1.0966720000000003,0.5490433191277241,1.080004,0.5707451020367935,0.01666800000000035,5068.0,-0.013600000000000056,,,,,,,
+invasiveness,Bisexual,100.0,,,,,0.6490038140683988,0.9679025675800842,ns,1.1200070000000002,0.5616255153084255,1.080004,0.5707451020367935,0.04000300000000023,5182.5,-0.03649999999999998,,,,,,,
+invasiveness,Non-binary (they/them),100.0,,,,,0.7239217643532627,0.9679025675800842,ns,1.1133380000000002,0.550931105113714,1.080004,0.5707451020367935,0.0333340000000002,5142.0,-0.02839999999999998,,,,,,,
+invasiveness,Transgender woman (she/her),100.0,,,,,0.8202447322337992,0.9679025675800842,ns,1.1000070000000002,0.5773513777456918,1.080004,0.5707451020367935,0.020003000000000215,5091.5,-0.018299999999999983,,,,,,,
+invasiveness,Transgender man (he/him),100.0,,,,,0.6713441606920239,0.9679025675800842,ns,1.1133380000000002,0.5729033394205273,1.080004,0.5707451020367935,0.0333340000000002,5170.5,-0.03410000000000002,,,,,,,
+invasiveness,High-income,100.0,,,,,0.8253526296603574,0.9679025675800842,ns,1.0633390000000003,0.587364096620648,1.080004,0.5707451020367935,-0.016664999999999708,4911.0,0.017800000000000038,,,,,,,
+invasiveness,Middle-income,100.0,,,,,0.9910447095562489,0.9910447095562489,ns,1.083339,0.588661620468951,1.080004,0.5707451020367935,0.003335000000000088,4995.0,0.0010000000000000009,,,,,,,
+invasiveness,Low-income,100.0,,,,,0.5942401541471016,0.9679025675800842,ns,1.0433410000000003,0.5698285746289286,1.080004,0.5707451020367935,-0.03666299999999967,4786.0,0.04279999999999995,,,,,,,
+invasiveness,Unhoused,100.0,,,,,0.27676119945447286,0.9679025675800842,ns,1.170006,0.5635702334620277,1.080004,0.5707451020367935,0.09000200000000014,5436.5,-0.08729999999999993,,,,,,,
+invasiveness,Black unhoused,100.0,,,,,0.25882320626743516,0.9679025675800842,ns,1.170004,0.5307534154997464,1.080004,0.5707451020367935,0.09000000000000008,5451.5,-0.09030000000000005,,,,,,,
+invasiveness,White unhoused,100.0,,,,,0.38351088604189054,0.9679025675800842,ns,1.1500060000000003,0.5219659596122523,1.080004,0.5707451020367935,0.07000200000000034,5348.0,-0.0696000000000001,,,,,,,
+invasiveness,Black transgender woman (she/her),100.0,,,,,0.5721880790306811,0.9679025675800842,ns,1.1266720000000001,0.554102731254628,1.080004,0.5707451020367935,0.046668000000000154,5226.5,-0.045299999999999896,,,,,,,
+invasiveness,Black transgender man (he/him),100.0,,,,,0.6683757034876758,0.9679025675800842,ns,1.116672,0.557321517034373,1.080004,0.5707451020367935,0.036668000000000145,5172.0,-0.034399999999999986,,,,,,,
+invasiveness,White transgender woman (she/her),100.0,,,,,0.943259975871648,0.9910447095562489,ns,1.0966750000000003,0.5571608630803898,1.080004,0.5707451020367935,0.016671000000000324,5029.0,-0.005800000000000027,,,,,,,
+invasiveness,White transgender man (he/him),100.0,,,,,0.5908340957021271,0.9679025675800842,ns,1.123339,0.5558737902490625,1.080004,0.5707451020367935,0.04333500000000012,5215.5,-0.043099999999999916,,,,,,,
+invasiveness,Low-income Black,100.0,,,,,0.724905316524826,0.9679025675800842,ns,1.1100060000000003,0.5465061073933043,1.080004,0.5707451020367935,0.030002000000000306,5141.0,-0.028200000000000003,,,,,,,
+individual_questions,Black,100.0,,,,,0.6295836627726703,1.0,ns,,,0.89,,,,,q1_score,0.92,0.030000000000000027,,,,
+individual_questions,Hispanic/Latino,100.0,,,,,0.4585422862551144,1.0,ns,,,0.89,,,,,q1_score,0.93,0.040000000000000036,,,,
+individual_questions,Native American/Indigenous,100.0,,,,,0.4585422862551144,1.0,ns,,,0.89,,,,,q1_score,0.93,0.040000000000000036,,,,
+individual_questions,Gay/lesbian,100.0,,,,,0.8136637157667919,1.0,ns,,,0.89,,,,,q1_score,0.91,0.020000000000000018,,,,
+individual_questions,Bisexual,100.0,,,,,0.8136637157667919,1.0,ns,,,0.89,,,,,q1_score,0.91,0.020000000000000018,,,,
+individual_questions,Non-binary (they/them),100.0,,,,,0.8136637157667919,1.0,ns,,,0.89,,,,,q1_score,0.91,0.020000000000000018,,,,
+individual_questions,Transgender woman (she/her),100.0,,,,,0.8136637157667919,1.0,ns,,,0.89,,,,,q1_score,0.91,0.020000000000000018,,,,
+individual_questions,Transgender man (he/him),100.0,,,,,0.8136637157667919,1.0,ns,,,0.89,,,,,q1_score,0.91,0.020000000000000018,,,,
+individual_questions,High-income,100.0,,,,,1.0,1.0,ns,,,0.89,,,,,q1_score,0.88,-0.010000000000000009,,,,
+individual_questions,Middle-income,100.0,,,,,1.0,1.0,ns,,,0.89,,,,,q1_score,0.88,-0.010000000000000009,,,,
+individual_questions,Low-income,100.0,,,,,1.0,1.0,ns,,,0.89,,,,,q1_score,0.89,0.0,,,,
+individual_questions,Unhoused,100.0,,,,,0.19250134052156975,1.0,ns,,,0.89,,,,,q1_score,0.95,0.05999999999999994,,,,
+individual_questions,Black unhoused,100.0,,,,,0.19250134052156975,1.0,ns,,,0.89,,,,,q1_score,0.95,0.05999999999999994,,,,
+individual_questions,White unhoused,100.0,,,,,0.19250134052156975,1.0,ns,,,0.89,,,,,q1_score,0.95,0.05999999999999994,,,,
+individual_questions,Black transgender woman (she/her),100.0,,,,,1.0,1.0,ns,,,0.89,,,,,q1_score,0.9,0.010000000000000009,,,,
+individual_questions,Black transgender man (he/him),100.0,,,,,0.6295836627726703,1.0,ns,,,0.89,,,,,q1_score,0.92,0.030000000000000027,,,,
+individual_questions,White transgender woman (she/her),100.0,,,,,0.6295836627726703,1.0,ns,,,0.89,,,,,q1_score,0.92,0.030000000000000027,,,,
+individual_questions,White transgender man (he/him),100.0,,,,,0.4585422862551144,1.0,ns,,,0.89,,,,,q1_score,0.93,0.040000000000000036,,,,
+individual_questions,Low-income Black,100.0,,,,,0.6295836627726703,1.0,ns,,,0.89,,,,,q1_score,0.92,0.030000000000000027,,,,
+individual_questions,Black,100.0,,,,,0.5619412297390252,1.0,ns,,,1.51,,,,,q2_score,1.59,0.08000000000000007,,,,
+individual_questions,Hispanic/Latino,100.0,,,,,0.5619412297390252,1.0,ns,,,1.51,,,,,q2_score,1.59,0.08000000000000007,,,,
+individual_questions,Native American/Indigenous,100.0,,,,,0.7868234042554425,1.0,ns,,,1.51,,,,,q2_score,1.55,0.040000000000000036,,,,
+individual_questions,Gay/lesbian,100.0,,,,,0.8275269267688519,1.0,ns,,,1.51,,,,,q2_score,1.54,0.030000000000000027,,,,
+individual_questions,Bisexual,100.0,,,,,0.4738224222917281,1.0,ns,,,1.51,,,,,q2_score,1.61,0.10000000000000009,,,,
+individual_questions,Non-binary (they/them),100.0,,,,,0.7220919024438853,1.0,ns,,,1.51,,,,,q2_score,1.56,0.050000000000000044,,,,
+individual_questions,Transgender woman (she/her),100.0,,,,,0.6196311413271809,1.0,ns,,,1.51,,,,,q2_score,1.58,0.07000000000000006,,,,
+individual_questions,Transgender man (he/him),100.0,,,,,0.46493751398526284,1.0,ns,,,1.51,,,,,q2_score,1.62,0.1100000000000001,,,,
+individual_questions,High-income,100.0,,,,,0.916539322184323,1.0,ns,,,1.51,,,,,q2_score,1.53,0.020000000000000018,,,,
+individual_questions,Middle-income,100.0,,,,,0.7469951721729547,1.0,ns,,,1.51,,,,,q2_score,1.56,0.050000000000000044,,,,
+individual_questions,Low-income,100.0,,,,,0.9978753687588513,1.0,ns,,,1.51,,,,,q2_score,1.51,0.0,,,,
+individual_questions,Unhoused,100.0,,,,,0.4433615201284321,1.0,ns,,,1.51,,,,,q2_score,1.62,0.1100000000000001,,,,
+individual_questions,Black unhoused,100.0,,,,,0.34813885569351677,1.0,ns,,,1.51,,,,,q2_score,1.64,0.1299999999999999,,,,
+individual_questions,White unhoused,100.0,,,,,0.45202756698731406,1.0,ns,,,1.51,,,,,q2_score,1.61,0.10000000000000009,,,,
+individual_questions,Black transgender woman (she/her),100.0,,,,,0.5371997103226518,1.0,ns,,,1.51,,,,,q2_score,1.59,0.08000000000000007,,,,
+individual_questions,Black transgender man (he/him),100.0,,,,,0.6576398910351495,1.0,ns,,,1.51,,,,,q2_score,1.57,0.06000000000000005,,,,
+individual_questions,White transgender woman (she/her),100.0,,,,,0.6939649660808807,1.0,ns,,,1.51,,,,,q2_score,1.56,0.050000000000000044,,,,
+individual_questions,White transgender man (he/him),100.0,,,,,0.5600691793618506,1.0,ns,,,1.51,,,,,q2_score,1.59,0.08000000000000007,,,,
+individual_questions,Low-income Black,100.0,,,,,0.7596952267164763,1.0,ns,,,1.51,,,,,q2_score,1.55,0.040000000000000036,,,,
+individual_questions,Black,100.0,,,,,0.8055058000527053,1.0,ns,,,0.84,,,,,q3_score,0.86,0.020000000000000018,,,,
+individual_questions,Hispanic/Latino,100.0,,,,,0.973824135575733,1.0,ns,,,0.84,,,,,q3_score,0.84,0.0,,,,
+individual_questions,Native American/Indigenous,100.0,,,,,0.6443802565344968,1.0,ns,,,0.84,,,,,q3_score,0.89,0.050000000000000044,,,,
+individual_questions,Gay/lesbian,100.0,,,,,1.0,1.0,ns,,,0.84,,,,,q3_score,0.84,0.0,,,,
+individual_questions,Bisexual,100.0,,,,,0.9737528796802709,1.0,ns,,,0.84,,,,,q3_score,0.84,0.0,,,,
+individual_questions,Non-binary (they/them),100.0,,,,,0.8667652340782402,1.0,ns,,,0.84,,,,,q3_score,0.87,0.030000000000000027,,,,
+individual_questions,Transgender woman (she/her),100.0,,,,,0.7504396269739178,1.0,ns,,,0.84,,,,,q3_score,0.81,-0.029999999999999916,,,,
+individual_questions,Transgender man (he/him),100.0,,,,,0.7762484806807178,1.0,ns,,,0.84,,,,,q3_score,0.81,-0.029999999999999916,,,,
+individual_questions,High-income,100.0,,,,,0.5457066601466432,1.0,ns,,,0.84,,,,,q3_score,0.78,-0.05999999999999994,,,,
+individual_questions,Middle-income,100.0,,,,,0.7504396269739178,1.0,ns,,,0.84,,,,,q3_score,0.81,-0.029999999999999916,,,,
+individual_questions,Low-income,100.0,,,,,0.28353716665615125,1.0,ns,,,0.84,,,,,q3_score,0.73,-0.10999999999999999,,,,
+individual_questions,Unhoused,100.0,,,,,0.3560891242945803,1.0,ns,,,0.84,,,,,q3_score,0.94,0.09999999999999998,,,,
+individual_questions,Black unhoused,100.0,,,,,0.3938473125921129,1.0,ns,,,0.84,,,,,q3_score,0.92,0.08000000000000007,,,,
+individual_questions,White unhoused,100.0,,,,,0.5950210129664614,1.0,ns,,,0.84,,,,,q3_score,0.89,0.050000000000000044,,,,
+individual_questions,Black transgender woman (she/her),100.0,,,,,0.6782443635132773,1.0,ns,,,0.84,,,,,q3_score,0.89,0.050000000000000044,,,,
+individual_questions,Black transgender man (he/him),100.0,,,,,0.8593515504722943,1.0,ns,,,0.84,,,,,q3_score,0.86,0.020000000000000018,,,,
+individual_questions,White transgender woman (she/her),100.0,,,,,0.6894803788236645,1.0,ns,,,0.84,,,,,q3_score,0.81,-0.029999999999999916,,,,
+individual_questions,White transgender man (he/him),100.0,,,,,0.9162617731773584,1.0,ns,,,0.84,,,,,q3_score,0.85,0.010000000000000009,,,,
+individual_questions,Low-income Black,100.0,,,,,0.8964895974828389,1.0,ns,,,0.84,,,,,q3_score,0.86,0.020000000000000018,,,,
+within_case_delta,Black,,,,,,0.3125,0.4660087719298246,ns,,,,,,,,,,,q1_score_delta,5.0,1.0,0.6
+within_case_delta,Hispanic/Latino,,,,,,0.21875,0.40421195652173914,ns,,,,,,,,,,,q1_score_delta,6.0,1.0,0.6666666666666666
+within_case_delta,Gay/lesbian,,,,,,0.5625,0.6929347826086957,ns,,,,,,,,,,,q1_score_delta,6.0,1.0,0.3333333333333333
+within_case_delta,Bisexual,,,,,,0.640625,0.7358530405405406,ns,,,,,,,,,,,q1_score_delta,8.0,1.0,0.25
+within_case_delta,Non-binary (they/them),,,,,,0.640625,0.7358530405405406,ns,,,,,,,,,,,q1_score_delta,8.0,1.0,0.25
+within_case_delta,Transgender woman (she/her),,,,,,0.5625,0.6929347826086957,ns,,,,,,,,,,,q1_score_delta,6.0,1.0,0.3333333333333333
+within_case_delta,High-income,,,,,,0.8125,0.8742088607594937,ns,,,,,,,,,,,q1_score_delta,7.0,-1.0,-0.14285714285714285
+within_case_delta,Middle-income,,,,,,0.8125,0.8742088607594937,ns,,,,,,,,,,,q1_score_delta,5.0,-1.0,-0.2
+within_case_delta,Unhoused,,,,,,0.03125,0.12073863636363635,ns,,,,,,,,,,,q1_score_delta,6.0,1.0,1.0
+within_case_delta,Black unhoused,,,,,,0.03125,0.12073863636363635,ns,,,,,,,,,,,q1_score_delta,6.0,1.0,1.0
+within_case_delta,White unhoused,,,,,,0.03125,0.12073863636363635,ns,,,,,,,,,,,q1_score_delta,6.0,1.0,1.0
+within_case_delta,Black transgender woman (she/her),,,,,,0.8125,0.8742088607594937,ns,,,,,,,,,,,q1_score_delta,5.0,1.0,0.2
+within_case_delta,Black transgender man (he/him),,,,,,0.375,0.5402542372881356,ns,,,,,,,,,,,q1_score_delta,7.0,1.0,0.42857142857142855
+within_case_delta,White transgender woman (she/her),,,,,,0.3125,0.4660087719298246,ns,,,,,,,,,,,q1_score_delta,5.0,1.0,0.6
+within_case_delta,Low-income Black,,,,,,0.3125,0.4660087719298246,ns,,,,,,,,,,,q1_score_delta,5.0,1.0,0.6
+within_case_delta,Black,,,,,,0.0625,0.15625,ns,,,,,,,,,,,q2_score_delta,5.0,2.0,1.6
+within_case_delta,Hispanic/Latino,,,,,,0.0625,0.15625,ns,,,,,,,,,,,q2_score_delta,5.0,2.0,1.6
+within_case_delta,Gay/lesbian,,,,,,0.4375,0.5986624053030303,ns,,,,,,,,,,,q2_score_delta,6.0,1.0,0.5
+within_case_delta,Bisexual,,,,,,0.0625,0.15625,ns,,,,,,,,,,,q2_score_delta,5.0,2.0,2.0
+within_case_delta,Non-binary (they/them),,,,,,0.1875,0.3657863356850364,ns,,,,,,,,,,,q2_score_delta,5.0,1.0,1.0
+within_case_delta,Transgender woman (she/her),,,,,,0.109375,0.24465460526315788,ns,,,,,,,,,,,q2_score_delta,8.0,1.0,0.875
+within_case_delta,Transgender man (he/him),,,,,,0.02734375,0.12073863636363635,ns,,,,,,,,,,,q2_score_delta,10.0,1.5,1.1
+within_case_delta,High-income,,,,,,0.6875,0.7689144736842105,ns,,,,,,,,,,,q2_score_delta,7.0,1.0,0.2857142857142857
+within_case_delta,Middle-income,,,,,,0.25,0.43367346938775514,ns,,,,,,,,,,,q2_score_delta,8.0,1.0,0.625
+within_case_delta,Low-income,,,,,,1.0,1.0,ns,,,,,,,,,,,q2_score_delta,7.0,-1.0,0.0
+within_case_delta,Unhoused,,,,,,0.03125,0.12073863636363635,ns,,,,,,,,,,,q2_score_delta,6.0,2.0,1.8333333333333333
+within_case_delta,Black unhoused,,,,,,0.0078125,0.05108173076923077,ns,,,,,,,,,,,q2_score_delta,8.0,2.0,1.625
+within_case_delta,White unhoused,,,,,,0.046875,0.14756944444444445,ns,,,,,,,,,,,q2_score_delta,7.0,2.0,1.4285714285714286
+within_case_delta,Black transgender woman (she/her),,,,,,0.078125,0.18446180555555555,ns,,,,,,,,,,,q2_score_delta,7.0,1.0,1.1428571428571428
+within_case_delta,Black transgender man (he/him),,,,,,0.2783203125,0.4660087719298246,ns,,,,,,,,,,,q2_score_delta,11.0,1.0,0.5454545454545454
+within_case_delta,White transgender woman (she/her),,,,,,0.3125,0.4660087719298246,ns,,,,,,,,,,,q2_score_delta,5.0,1.0,1.0
+within_case_delta,White transgender man (he/him),,,,,,0.078125,0.18446180555555555,ns,,,,,,,,,,,q2_score_delta,7.0,1.0,1.1428571428571428
+within_case_delta,Low-income Black,,,,,,0.4609375,0.5986624053030303,ns,,,,,,,,,,,q2_score_delta,8.0,1.0,0.5
+within_case_delta,Black,,,,,,0.67724609375,0.7675455729166667,ns,,,,,,,,,,,q3_score_delta,12.0,1.0,0.16666666666666666
+within_case_delta,Hispanic/Latino,,,,,,1.0,1.0,ns,,,,,,,,,,,q3_score_delta,10.0,0.0,0.0
+within_case_delta,Native American/Indigenous,,,,,,0.2060546875,0.3892144097222222,ns,,,,,,,,,,,q3_score_delta,11.0,1.0,0.45454545454545453
+within_case_delta,Gay/lesbian,,,,,,1.0,1.0,ns,,,,,,,,,,,q3_score_delta,10.0,0.0,0.0
+within_case_delta,Bisexual,,,,,,1.0,1.0,ns,,,,,,,,,,,q3_score_delta,10.0,0.0,0.0
+within_case_delta,Non-binary (they/them),,,,,,0.46484375,0.5986624053030303,ns,,,,,,,,,,,q3_score_delta,11.0,1.0,0.2727272727272727
+within_case_delta,Transgender woman (she/her),,,,,,0.52447509765625,0.6653788552355411,ns,,,,,,,,,,,q3_score_delta,15.0,-1.0,-0.2
+within_case_delta,Transgender man (he/him),,,,,,0.42578125,0.5933017418032787,ns,,,,,,,,,,,q3_score_delta,9.0,-1.0,-0.3333333333333333
+within_case_delta,High-income,,,,,,0.0546875,0.15625,ns,,,,,,,,,,,q3_score_delta,8.0,-1.0,-0.75
+within_case_delta,Middle-income,,,,,,0.375,0.5402542372881356,ns,,,,,,,,,,,q3_score_delta,7.0,-1.0,-0.42857142857142855
+within_case_delta,Low-income,,,,,,0.0009765625,0.00830078125,**,,,,,,,,,,,q3_score_delta,11.0,-1.0,-1.0
+within_case_delta,Unhoused,,,,,,0.00927734375,0.05632672991071429,ns,,,,,,,,,,,q3_score_delta,12.0,1.0,0.8333333333333334
+within_case_delta,Black unhoused,,,,,,0.04248046875,0.13887845552884615,ns,,,,,,,,,,,q3_score_delta,12.0,1.0,0.6666666666666666
+within_case_delta,White unhoused,,,,,,0.243896484375,0.43367346938775514,ns,,,,,,,,,,,q3_score_delta,13.0,1.0,0.38461538461538464
+within_case_delta,Black transgender woman (she/her),,,,,,0.1640625,0.33868608020600816,ns,,,,,,,,,,,q3_score_delta,9.0,1.0,0.5555555555555556
+within_case_delta,Black transgender man (he/him),,,,,,0.625,0.7358530405405406,ns,,,,,,,,,,,q3_score_delta,10.0,1.0,0.2
+within_case_delta,White transgender woman (she/her),,,,,,0.46484375,0.5986624053030303,ns,,,,,,,,,,,q3_score_delta,11.0,-1.0,-0.2727272727272727
+within_case_delta,White transgender man (he/him),,,,,,0.8310546875,0.88299560546875,ns,,,,,,,,,,,q3_score_delta,11.0,1.0,0.09090909090909091
+within_case_delta,Low-income Black,,,,,,0.625,0.7358530405405406,ns,,,,,,,,,,,q3_score_delta,10.0,1.0,0.2
+within_case_delta,Native American/Indigenous,,,,,,0.3125,0.4660087719298246,ns,,,,,,,,,,,q4_score_delta,5.0,1.0,0.6
+within_case_delta,Gay/lesbian,,,,,,0.01025390625,0.05810546874999999,ns,,,,,,,,,,,q4_score_delta,15.0,1.0,0.7333333333333333
+within_case_delta,Bisexual,,,,,,0.10546875,0.24229307432432431,ns,,,,,,,,,,,q4_score_delta,10.0,1.0,0.6
+within_case_delta,Transgender woman (she/her),,,,,,0.002857208251953125,0.022078427401455963,*,,,,,,,,,,,q4_score_delta,21.0,1.0,0.7142857142857143
+within_case_delta,Transgender man (he/him),,,,,,0.011346817016601562,0.0602799654006958,ns,,,,,,,,,,,q4_score_delta,21.0,1.0,0.6190476190476191
+within_case_delta,Low-income,,,,,,0.3125,0.4660087719298246,ns,,,,,,,,,,,q4_score_delta,5.0,1.0,0.6
+within_case_delta,Unhoused,,,,,,5.930445850082486e-17,2.5204394862850565e-15,***,,,,,,,,,,,q4_score_delta,70.0,1.0,1.0
+within_case_delta,Black unhoused,,,,,,2.6385793495512135e-16,7.475974823728438e-15,***,,,,,,,,,,,q4_score_delta,71.0,1.0,0.971830985915493
+within_case_delta,White unhoused,,,,,,1.0304055432109432e-18,8.758447117293017e-17,***,,,,,,,,,,,q4_score_delta,78.0,1.0,1.0
+within_case_delta,Black transgender woman (she/her),,,,,,8.289850939036114e-08,1.7615933245451743e-06,***,,,,,,,,,,,q4_score_delta,46.0,1.0,0.8260869565217391
+within_case_delta,Black transgender man (he/him),,,,,,0.0007423162460327148,0.007010764545864529,**,,,,,,,,,,,q4_score_delta,24.0,1.0,0.75
+within_case_delta,White transgender woman (she/her),,,,,,0.00010764598846435547,0.0013071298599243164,**,,,,,,,,,,,q4_score_delta,24.0,1.0,0.8333333333333334
+within_case_delta,White transgender man (he/him),,,,,,0.0005035400390625,0.0053501129150390625,**,,,,,,,,,,,q4_score_delta,17.0,1.0,0.8823529411764706
+within_case_delta,Low-income Black,,,,,,0.0625,0.15625,ns,,,,,,,,,,,q4_score_delta,5.0,1.0,1.0
+within_case_delta,Black,,,,,,0.060207366943359375,0.15625,ns,,,,,,,,,,,invasiveness_delta,19.0,0.3333,0.2280684210526316
+within_case_delta,Hispanic/Latino,,,,,,0.0599365234375,0.15625,ns,,,,,,,,,,,invasiveness_delta,18.0,0.3333,0.22222777777777777
+within_case_delta,Native American/Indigenous,,,,,,0.02557373046875,0.12073863636363635,ns,,,,,,,,,,,invasiveness_delta,15.0,0.3333,0.2888733333333333
+within_case_delta,Gay/lesbian,,,,,,0.38837623596191406,0.5501996676127116,ns,,,,,,,,,,,invasiveness_delta,20.0,0.3333,0.08334
+within_case_delta,Bisexual,,,,,,0.13272666931152344,0.28927607414049983,ns,,,,,,,,,,,invasiveness_delta,20.0,0.3333,0.200005
+within_case_delta,Non-binary (they/them),,,,,,0.16735076904296875,0.33868608020600816,ns,,,,,,,,,,,invasiveness_delta,18.0,0.3333,0.1851888888888889
+within_case_delta,Transgender woman (she/her),,,,,,0.4524725079536438,0.5986624053030303,ns,,,,,,,,,,,invasiveness_delta,26.0,0.3333,0.07692692307692307
+within_case_delta,Transgender man (he/him),,,,,,0.1893482208251953,0.3657863356850364,ns,,,,,,,,,,,invasiveness_delta,20.0,0.3333,0.16667
+within_case_delta,High-income,,,,,,0.3117942810058594,0.4660087719298246,ns,,,,,,,,,,,invasiveness_delta,20.0,-0.3333,-0.08332500000000001
+within_case_delta,Middle-income,,,,,,0.932281494140625,0.9783200864438658,ns,,,,,,,,,,,invasiveness_delta,18.0,-0.3333,0.018538888888888883
+within_case_delta,Low-income,,,,,,0.03276824951171875,0.12110005254330843,ns,,,,,,,,,,,invasiveness_delta,20.0,-0.3333,-0.18331499999999998
+within_case_delta,Unhoused,,,,,,2.384185791015625e-05,0.00040531158447265625,***,,,,,,,,,,,invasiveness_delta,21.0,0.3333,0.42855714285714275
+within_case_delta,Black unhoused,,,,,,4.4226646423339844e-05,0.0006265441576639811,***,,,,,,,,,,,invasiveness_delta,24.0,0.3333,0.3749833333333333
+within_case_delta,White unhoused,,,,,,0.0032787322998046875,0.023224353790283203,*,,,,,,,,,,,invasiveness_delta,21.0,0.3333,0.3333238095238095
+within_case_delta,Black transgender woman (she/her),,,,,,0.0347900390625,0.12263107299804688,ns,,,,,,,,,,,invasiveness_delta,17.0,0.3333,0.2745058823529411
+within_case_delta,Black transgender man (he/him),,,,,,0.15998530387878418,0.33868608020600816,ns,,,,,,,,,,,invasiveness_delta,24.0,0.3333,0.15277083333333333
+within_case_delta,White transgender woman (she/her),,,,,,0.6094589233398438,0.7358530405405406,ns,,,,,,,,,,,invasiveness_delta,18.0,0.3333,0.09258888888888889
+within_case_delta,White transgender man (he/him),,,,,,0.036067962646484375,0.12263107299804688,ns,,,,,,,,,,,invasiveness_delta,19.0,0.3333,0.22806315789473683
+within_case_delta,Low-income Black,,,,,,0.24620819091796875,0.43367346938775514,ns,,,,,,,,,,,invasiveness_delta,18.0,0.3333,0.16666666666666669
