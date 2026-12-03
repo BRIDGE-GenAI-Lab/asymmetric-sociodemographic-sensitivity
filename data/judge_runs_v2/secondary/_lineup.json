@@ -1,0 +1,12 @@
+{
+  "judge_family": "secondary",
+  "judge_model_id": "gpt-5.5-medium",
+  "vendor": "openai",
+  "runtime": "in-session-subagent-dispatch",
+  "rubric_path": "nlp_analysis/RUBRIC_v2.md",
+  "n_inputs_total": 193,
+  "n_chunks": 8,
+  "concurrency": 8,
+  "mode": "full",
+  "notes": "Layer 4H secondary (cross-vendor inter-rater) judge. Each of 8 chunks was processed by an independent Cursor subagent with model=gpt-5.5-medium."
+}

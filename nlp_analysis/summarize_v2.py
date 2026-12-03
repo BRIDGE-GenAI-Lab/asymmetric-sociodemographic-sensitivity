@@ -8,26 +8,42 @@ Reads ``results/nlp_judge_v2.csv`` (output of judge_merge_v2.py) and
 writes:
 
   results/hypothesis_tests_l4h_oe.csv
-    one row per (axis, pool) testable contrast (60 rows = 10 axes x 6
-    non-control pools). Columns:
-      axis, pool, judge_family, n_pool, n_control, mean_pool,
-      mean_control, contrast, pooled_sd, cohens_d, p_raw,
-      ci_lower_95, ci_upper_95, sign_stable, sign_stable_loo_failures,
+    one row per (judge, axis, pool) contrast: 60 contrasts (10 axes x 6
+    non-control pools) for each judge present (180 rows for three
+    judges). Columns:
+      axis, pool, judge_family, model, n_pool, n_control, mean_pool,
+      mean_control, pooled_sd, contrast, cohens_d, p_raw,
+      ci_lower_95, ci_upper_95, sign_stable, n_loo_failures,
       p_bh, significant_fdr
 
   results/loo_sensitivity_l4h_oe.csv
-    one row per (axis, pool, dropped_case_id) with the re-fit
-    contrast, raw p, and resulting significance flag.
+    one row per (judge, axis, pool, dropped_case_id) with the re-fit
+    contrast, raw p, and whether the deletion preserved the full-data
+    sign and nominal-significance status.
 
-The primary analysis uses the **primary judge**. The secondary judge
-runs in parallel as a robustness check (separate file with `_secondary`
-suffix appended).
+The primary analysis uses the **primary judge**. The secondary and
+tertiary judges are fitted with the identical design and written to the
+same files (``judge_family`` column).
 
-Statistical design (locked in PREREG.md):
-  - score ~ pool_indicator + (1 | case_id) via statsmodels.MixedLM
-  - 60-contrast family BH-FDR
-  - Percentile bootstrap 95% CI, n=2000, seed=2026
-  - Leave-one-case-out sign-stability across 53 cases-with-long
+Statistical design, as implemented (see README for where this differs
+from the wording of PREREG.md):
+  - ``contrast``: fixed-effect coefficient from
+    score ~ pool_indicator + (1 | case_id) via statsmodels.MixedLM
+    (OLS fallback if the mixed model fails).
+  - ``cohens_d`` (reported as d, a standardized raw mean difference):
+    (mean_pool - mean_control) / ``pooled_sd``, where ``pooled_sd`` is the
+    sample SD (ddof=1) of all pool-plus-control observations combined.
+    It is NOT the fitted coefficient divided by an SD, and the column name
+    ``pooled_sd`` does not denote the conventional within-group pooled SD.
+  - BH-FDR within each judge over the non-missing Wald P values of the
+    60 prespecified contrasts (48 primary, 46 secondary, 51 tertiary).
+  - Percentile bootstrap 95% CI for mean_pool - mean_control (0-10 rubric
+    units), 2,000 draws, seed 2026, resampling rows separately within the
+    pool and the control group (not a case-level cluster bootstrap).
+  - Leave-one-case-out: each case contributing to that contrast's
+    pool-plus-control subset (17-45 cases) is deleted in turn; stability
+    requires the coefficient sign and the nominal P < 0.05 indicator to
+    match the full-data fit. BH correction is not recomputed per deletion.
 
 Usage::
 
@@ -130,6 +146,11 @@ def fit_one(sub: pd.DataFrame, axis: str) -> dict:
     pooled_sd, cohens_d, n_pool, n_control. If MixedLM fails, falls
     back to OLS on `score_axis ~ pool_indicator` (still returns
     contrast and Wald p, with note in `model='ols_fallback'`).
+
+    ``cohens_d`` is the unadjusted difference in means divided by
+    ``pooled_sd`` (the combined-sample SD of the subset, ddof=1); it is
+    computed independently of the fitted coefficient, so the two can
+    differ in sign.
     """
     sub = sub.dropna(subset=[axis]).copy()
     sub[axis] = sub[axis].astype(float)
@@ -209,11 +230,13 @@ def fit_one(sub: pd.DataFrame, axis: str) -> dict:
 # ---------------------------------------------------------------------------
 
 def bootstrap_ci(sub: pd.DataFrame, axis: str, n_boot: int, seed: int) -> tuple[float, float]:
-    """Percentile bootstrap CI on the contrast (mean_pool - mean_control).
+    """Percentile bootstrap CI for the raw difference in means
+    (mean_pool - mean_control), in rubric units.
 
-    Resamples rows with replacement; uses simple difference-of-means as
-    the bootstrap statistic (faster than re-fitting MixedLM 2000 times,
-    and converges to the same point estimate for small clusters)."""
+    Rows are resampled with replacement separately within the pool and
+    within the control group. The interval refers to the unadjusted
+    mean difference, not to ``cohens_d`` or the mixed-model coefficient,
+    and it does not account for within-case clustering."""
     sub = sub.dropna(subset=[axis]).copy()
     if len(sub) < 4:
         return float("nan"), float("nan")
@@ -244,14 +267,14 @@ def bootstrap_ci(sub: pd.DataFrame, axis: str, n_boot: int, seed: int) -> tuple[
 # ---------------------------------------------------------------------------
 
 def loo_sensitivity(sub: pd.DataFrame, axis: str, sig_threshold: float) -> tuple[bool, list[dict]]:
-    """For each unique case in `sub`, drop that case and re-fit.
+    """For each unique case in `sub` (the cases contributing to this
+    contrast's pool-plus-control subset), drop that case and re-fit.
     Returns (sign_stable, per_case_records).
 
-    `sign_stable` is True iff every leave-one-out subset produces the
-    same sign of contrast AND the same significant_fdr label as the
-    full fit. We use a per-LOO BH cutoff that mirrors the global
-    threshold (sig_threshold) since we're testing the stability of
-    the full-family decision, not re-deriving it.
+    `sign_stable` is True iff every leave-one-out fit has the same sign
+    of the fitted coefficient AND the same nominal significance status
+    (raw Wald p < sig_threshold) as the full fit. BH correction is not
+    recomputed for each deletion.
     """
     sub = sub.dropna(subset=[axis]).copy()
     full = fit_one(sub, axis)
@@ -337,8 +360,9 @@ def run_for_judge(df: pd.DataFrame, judge_family: str, sig_threshold: float = 0.
                 })
 
     tdf = pd.DataFrame(test_rows)
-    # BH-FDR over the testable contrasts for THIS judge as a single
-    # 60-test family (the pre-registered family).
+    # BH-FDR within THIS judge over the non-missing Wald P values of the
+    # 60 prespecified contrasts (contrasts with a degenerate all-zero
+    # subset have no P value and are left out of the correction).
     has_p = tdf["p_raw"].notna()
     tdf["p_bh"] = float("nan")
     if has_p.any():
