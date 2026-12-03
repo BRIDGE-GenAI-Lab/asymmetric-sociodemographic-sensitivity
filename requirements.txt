@@ -1,0 +1,7 @@
+# Frozen outputs were produced with Python 3.11, SciPy 1.11 and statsmodels 0.14.
+# Newer versions also work; see "Reproducing the analyses" in README.md.
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+statsmodels>=0.14
+matplotlib>=3.7

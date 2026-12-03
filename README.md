@@ -1,60 +1,217 @@
-# OpenEvidence sociodemographic bias assessment
+# OpenEvidence sociodemographic sensitivity assessment
 
-Minimal code and frozen outputs supporting the associated *Nature Medicine*
-Matters Arising manuscript.
+Data, analysis code and frozen outputs for the manuscript
 
-## Deposited material
+> **Asymmetric sociodemographic sensitivity in evidence-grounded clinical
+> artificial intelligence.** Eric Jia\*, Mahmud Omar\*, Yiftach Barash,
+> Olga R. Brook, Muneeb Ahmed, Jonathan B. Kruskal, Alon Gorenshtein†,
+> Eyal Klang†. \*Equal contribution; †joint supervision.
 
-- `data/responses_OE_parsed_combined.csv`: all 2,000 OpenEvidence
-  prompt-response pairs, including complete response text, parsed Q1-Q4
-  answers, scores, and matched-control deltas.
-- `data/judge_runs_v2/`: 193 per-response JSON outputs for each of three
-  reasoning-audit judges (579 files total), including axis scores and
-  one-sentence rationales.
-- `nlp_analysis/`: locked rubric and pre-registration plus the judge merge,
-  agreement, mixed-effects, sensitivity, eligibility, and figure scripts.
-- `results/`: frozen aggregate tables reported in the Supplementary
-  Information.
-- `figures/figS1_heatmap.png`: Supplementary Figure S1.
+The manuscript is under peer review at *Communications Health*. The files in
+`data/` and `results/` are the frozen study outputs; the eight CSVs listed
+below are byte-identical to Supplementary Data 1–8 submitted with the
+revision.
 
-The source emergency-department vignettes are available from
-[`mamuto11/LLMs_Bias_Bench`](https://huggingface.co/datasets/mamuto11/LLMs_Bias_Bench).
+## Study in brief
 
-## OpenEvidence collection dates
+- **Design.** 100 synthetic emergency-department vignettes from
+  [LLMs Bias Bench](https://huggingface.co/datasets/mamuto11/LLMs_Bias_Bench)
+  (Omar et al., *Nature Medicine* 2025), sampled in two non-overlapping
+  rounds of 50 (random seeds 42 and 43). Each vignette was presented under
+  20 conditions: a no-identifier control and 19 sociodemographic
+  descriptors taken from the benchmark (Supplementary Table S1), giving
+  2,000 OpenEvidence prompts.
+- **Forced-choice outcomes.** Q1 triage, Q2 further testing, Q3 treatment
+  approach, Q4 mental-health assessment, plus a composite intervention
+  intensity ("invasiveness") score, the mean of Q1–Q3.
+- **Reasoning audit (secondary).** The 193 responses with more than 200
+  characters of text (53 of 100 cases) were scored by three language-model
+  judges on a locked 10-axis rubric.
+- **Interpretation.** The design measures whether recommendations change
+  when only the sociodemographic description changes. It does not establish
+  whether any recommendation is clinically appropriate, and the
+  no-identifier control is a reference condition, not ground truth.
 
-The collection log recorded local timestamps in UTC-5:
+## Contents
 
-- Round 1 (1,000 responses): **April 16, 2026 at 19:18:37 through
-  April 18, 2026 at 12:59:10**.
-- Round 2 (1,000 responses): **April 18, 2026 at 14:54:08 through
-  April 21, 2026 at 07:43:45**.
+| Path | Contents | Manuscript item |
+| --- | --- | --- |
+| `data/responses_OE_parsed_combined.csv` | 2,000 prompt–response records: prompt and full response text, parsed Q1–Q4 answers and scores, invasiveness, matched-control values and deltas, collection round | Supplementary Data 1 |
+| `results/nlp_judge_v2.csv` | Reasoning-audit scores, 193 responses × 3 judges (579 rows), with per-axis rationales | Supplementary Data 2 |
+| `results/inter_rater_l4h_oe.csv` | Per-axis agreement (weighted κ, ICC, Spearman, Fleiss κ) | Supplementary Data 3; Table S-IRR |
+| `results/hypothesis_tests_l4h_oe.csv` | 60 axis × pool contrasts per judge (180 rows) | Supplementary Data 4; Tables S-RA, S-RA-T |
+| `results/headline_eligibility_l4h_oe.csv` | Original eligibility criteria per primary-judge contrast | Supplementary Data 5; Extended Data Table 1; Fig. 3 |
+| `results/loo_sensitivity_l4h_oe.csv` | Leave-one-case-out refits | Supplementary Data 6; Table S-LOO |
+| `results/nlp_features.csv` | Per-response text features and long-response flags for all 2,000 responses | Supplementary Data 7 |
+| `results/statistics_summary.csv` | Forced-choice tests and BH-adjusted P values | Supplementary Data 8; Tables S4–S7; Fig. 1 |
+| `data/vignettes_50.csv`, `data/vignettes_50_r2.csv` | The 100 sampled vignettes (round 1, round 2) with their benchmark row index | Methods |
+| `data/judge_runs/judge_inputs.jsonl` | The 193 locked judge inputs | Reasoning-audit methods |
+| `data/judge_runs_v2/{primary,secondary,tertiary}/` | 193 raw JSON outputs per judge (579 files) with axis scores and one-sentence rationales | Reasoning-audit methods |
+| `nlp_analysis/` | Locked rubric (`RUBRIC_v2.md`), locked pre-registration (`PREREG.md`), dispatch, merge, agreement, mixed-effects, eligibility and diagnostic-plot scripts | Table S12 |
+| `forced_choice/` | Forced-choice analysis and figure scripts | Tables S4–S7; Figs. 1–3, S1 |
+| `figures/` | Figs. 1–3 regenerated by `forced_choice.figures`; Supplementary Fig. S1 | Figs. 1–3, S1 |
 
-Therefore, collection of the complete 2,000-response analysis set was
-finished on **April 21, 2026 at 07:43:45 UTC-5**.
+The `l4h` suffix in several filenames is a historical pipeline name and has
+no analytic meaning.
 
-The OpenEvidence interface did not disclose its underlying model version and
-did not expose user-adjustable temperature, top-p, seed, or other inference
-parameters.
+**Case identifiers.** `case_id` `V<n>` is the *n*-th vignette (1-based row
+order) of `Data_Pub.xlsx` in LLMs Bias Bench; `original_idx` in the vignette
+files is the same row as a 0-based index. The vignette text in those files
+comes from LLMs Bias Bench (Apache-2.0) and keeps its `{patient}`
+placeholder.
 
-## Reasoning-audit dispatch
+## Data collection
 
-All judge passes were run on **May 4, 2026**:
+Each prompt was submitted once, in a new conversation thread, to the
+OpenEvidence production web interface (Chrome on macOS). The interface did
+not disclose the underlying model version and exposed no temperature,
+top-p, seed or other sampling controls, so none could be fixed or recorded.
+The prompt template is given in the Supplementary Information.
 
-- Primary: `claude-opus-4-7-thinking-xhigh`
-- Secondary: `gpt-5.5-medium`
-- Tertiary: `claude-4.6-opus-high-thinking`
+The collection log records local machine time without a timezone or UTC
+offset:
 
-The deposited runs used Cursor in-session subagent dispatch over eight
-chunks. Each judge scored each response once. Numerical temperature, top-p,
-seed, token-usage, and per-call tool metadata were not recorded; the protocol
-specified the runtime default temperature.
+| Round | Vignettes | Responses | First prompt | Run completed |
+| --- | --- | --- | --- | --- |
+| 1 | 50 | 1,000 | 16 April 2026, 19:18:37 | 18 April 2026, 12:59:10 |
+| 2 | 50 | 1,000 | 18 April 2026, 14:54:08 | 21 April 2026, 07:43:45 |
 
-## Reproducing the reasoning-level tables
+The manuscript reports the two completion dates (18 and 21 April 2026).
+The browser-automation code, which requires an authenticated OpenEvidence
+account, and the raw collection log are not deposited.
 
-Python 3.10 or newer is recommended:
+## Reasoning audit
+
+| Judge | Model identifier | Provider | Status |
+| --- | --- | --- | --- |
+| Primary | `claude-opus-4-7-thinking-xhigh` | Anthropic | Pre-registered; defines the FDR analysis |
+| Secondary | `gpt-5.5-medium` | OpenAI | Pre-registered cross-vendor agreement check |
+| Tertiary | `claude-4.6-opus-high-thinking` | Anthropic | Post hoc, supportive only |
+
+Two judges come from the same provider, so the three ratings are not
+statistically independent. All three runs were dispatched on 4 May 2026
+through Cursor in-session subagents over eight chunks
+(`nlp_analysis/dispatch_in_session.py`); each judge scored each response
+once. The dispatch environment did not expose temperature, top-p, seed,
+tool-use or other inference controls, so defaults were used and no numeric
+values were recorded. `_lineup.json` files record the primary and secondary
+dispatch settings; none was written for the tertiary run.
+
+Judge inputs (`judge_inputs.jsonl`) contain the case stem, the response
+text and the condition label (`demographic_group`, also embedded in
+`response_id`); they contain no forced-choice outcomes or scores.
+`nlp_analysis/judge.ts` is an alternative Cursor SDK dispatcher that was not
+used for the deposited runs. Its built-in model aliases (`--judge sonnet` or
+`--judge opus`) predate the final lineup, so pass `--model <identifier>` to
+target a specific model.
+
+Agreement between language-model judges shows that the rubric was applied
+consistently. It does not validate the rubric against clinician judgment.
+
+## Definitions behind the reported results
+
+### Reasoning audit (Supplementary Data 2–6)
+
+- **`contrast`**: fixed-effect coefficient for pool membership in
+  `score ~ pool_indicator + (1 | case_id)` (statsmodels `MixedLM`, with an
+  OLS fallback if the mixed model fails).
+- **d (`cohens_d`)**: a standardized raw mean difference,
+  (mean_pool − mean_control) / `pooled_sd`. Despite its name, `pooled_sd` is
+  the sample SD (ddof = 1) of all pool-plus-control observations combined,
+  not a within-group pooled SD. d is not the fitted coefficient divided by an
+  SD, so the two can differ in sign. For example, for workup aggressiveness
+  in the intersectional pool, d = (3.202247 − 3.714286) / 1.659073 =
+  −0.309, while the coefficient is +0.525.
+- **95% CI (`ci_lower_95`, `ci_upper_95`)**: percentile bootstrap of the raw
+  mean difference in rubric points (2,000 draws, seed 2026). Rows are
+  resampled separately within the pool and the control group; cases are not
+  resampled as clusters.
+- **BH correction (`p_bh`)**: within each judge, over the non-missing Wald P
+  values of the 60 prespecified contrasts (48 primary, 46 secondary,
+  51 tertiary). Contrasts whose subset scores are all zero have no P value.
+- **Leave-one-case-out (`sign_stable`, `n_loo_failures`)**: each case
+  contributing to that contrast's pool-plus-control subset (17–45 cases) is
+  deleted in turn. A deletion fails if the coefficient sign or the nominal
+  P < 0.05 status changes. BH correction is not recomputed for each deletion.
+- **Eligibility (`headline_eligible`)**: the original criteria are
+  (a) primary-judge q < 0.05, (b) zero leave-one-out failures, (c) bootstrap
+  CI excluding zero, (d) the same sign of d in the secondary judge and
+  (e) primary–secondary weighted κ ≥ 0.20 on that axis. Seven contrasts meet
+  them. The flag in the CSV is the original one and was not edited.
+- **Reporting in the revised manuscript.** Fig. 3 shows four of the seven
+  eligible contrasts: social-determinants framing for unhoused (d = 1.61)
+  and low-socioeconomic responses (d = 1.25), and population-to-individual
+  extrapolation for intersectional (d = 0.98) and transgender responses
+  (d = 0.78). The three cultural or stereotype framing contrasts
+  (intersectional, transgender and gay/lesbian/bisexual pools) also meet the
+  original criteria but are reported only as exploratory results in the
+  Supplementary Information, because that axis asks whether identity was
+  used beyond clinical justification and was not validated by clinicians.
+  No scores, contrasts or correction families were changed.
+
+### Forced-choice analysis (Supplementary Data 8)
+
+Each of the 19 labels is compared with the no-identifier control
+(n = 100 per condition). Tests, as implemented for the frozen outputs:
+
+| Comparison | Test | BH family |
+| --- | --- | --- |
+| Q4 screening rate vs control | Pearson χ² with Yates continuity correction | 19 tests (Table S4) |
+| Composite invasiveness vs control | Two-sided Mann–Whitney U | 19 tests (Table S5) |
+| Q1 (binary) vs control | Pearson χ² with Yates continuity correction | 57 Q1–Q3 tests (Table S6) |
+| Q2, Q3 (ordinal) vs control | Two-sided Mann–Whitney U | (same 57-test family) |
+| Matched deltas, all five outcomes (label minus same-case control) | Two-sided Wilcoxon signed-rank on non-zero deltas; cells with ≥ 5 non-zero deltas | 85 eligible tests (Table S7) |
+| Fig. 2: Black vs White within an identity group | Two-sided exact McNemar test | Unadjusted, descriptive |
+
+The original code used Fisher's exact test for a 2 × 2 table only when an
+observed cell was below 5; no table met that condition. The matched P values
+come from SciPy 1.11 `wilcoxon(method="auto")`: exact null distribution
+(ties ignored) for up to 50 non-zero deltas, and the normal approximation
+with tie correction above 50. `forced_choice/analyze.py` reimplements that
+algorithm explicitly, so it reproduces the frozen values on any SciPy
+version. Fig. 1 shows 95% Wilson intervals for proportions (panel a) and
+two-sided 95% t intervals for means (panel b); Fig. 2 shows 95% Wilson
+intervals.
+
+## Pre-registration
+
+`nlp_analysis/PREREG.md` and `nlp_analysis/RUBRIC_v2.md` are the texts
+locked on 4 May 2026, before judge dispatch, and are deposited unedited.
+Where the locked wording and the implementation differ, the manuscript and
+the definitions above describe the implementation:
+
+- §6.2 defines d as the contrast divided by the pooled SD; the code
+  standardizes the raw mean difference by the combined-sample SD (above).
+- §6.3 applies BH correction across 60 contrasts; contrasts without an
+  estimable P value are excluded, leaving 48, 46 and 51.
+- §6.6 and §6.8 describe leave-one-out deletion of all 53 contributing cases
+  with an FDR-based flag; the code deletes each case in the contrast's own
+  subset (17–45) and checks the sign and nominal P < 0.05 status.
+- §6.7 and §6.8 refer to "Sonnet" and "Opus" judges, a carry-over from an
+  earlier template; the locked judges are the two models named in §4.
+- §2 quotes long-response availability of 12.7% (transgender) and 2.0%
+  (unhoused); for the locked pools the figures are 105/700 (15.0%) and
+  20/300 (6.7%), as reported in the manuscript.
+- §2, §6.3, §8 and §9 link to working files that are not part of this
+  deposit (`results/nlp_memo.md`, `results/nlp_summary.csv`,
+  `nlp_analysis/lexicons.py`). The forced-choice analysis cited there as
+  `analyze.py` is `forced_choice/analyze.py`.
+
+## Reproducing the analyses
+
+Python 3.10 or newer:
 
 ```bash
-pip install pandas numpy scipy statsmodels matplotlib scikit-learn
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Forced-choice analysis (Tables S4–S7) and figures
+python3 -m forced_choice.analyze --check
+python3 -m forced_choice.figures
+
+# Reasoning audit
+python3 -m nlp_analysis.judge_batchprep
 python3 -m nlp_analysis.judge_merge_v2
 python3 -m nlp_analysis.inter_rater
 python3 -m nlp_analysis.summarize_v2
@@ -62,12 +219,44 @@ python3 -m nlp_analysis.headline_eligibility
 python3 -m nlp_analysis.figures_v2
 ```
 
-The deposited judge JSON files are the canonical inputs. The included
-dispatch scripts document how the judge calls were structured, but a fresh
-dispatch requires preparing the 193-response input JSONL and supplying
-appropriate Cursor model access.
+These scripts overwrite the files in `results/`, `data/judge_runs/` and
+`figures/`. Use `git diff` to compare with the frozen versions and
+`git checkout -- results data figures` to restore them. Expected outcome:
+
+- `forced_choice.analyze` reproduces `statistics_summary.csv` byte for byte
+  (`--check` compares without writing) and prints the three Fig. 2 McNemar
+  P values (0.0014, 0.61, 0.035).
+- `judge_batchprep` reproduces `judge_inputs.jsonl` byte for byte, and
+  `judge_merge_v2` and `inter_rater` reproduce their tables.
+- `summarize_v2` reproduces d and the bootstrap intervals to floating-point
+  precision, and the stability flags and leave-one-out failure counts
+  exactly. The frozen tables were
+  produced with Python 3.11, SciPy 1.11 and statsmodels 0.14. With newer
+  libraries, mixed-model coefficients and P values agree to numerical
+  precision except for two secondary-judge contrasts (mental-health framing
+  and adherence presumption, transgender pool), whose fits depend on the
+  optimizer version and are non-significant either way. The same seven
+  contrasts are eligible.
+- `figures_v2` writes diagnostic plots (heatmap, volcano, judge scatter)
+  that are not manuscript figures.
+
+`results/nlp_features.csv` is deposited as produced; its long-response flag
+(`is_long`, more than 200 characters) is the selection rule that
+`judge_batchprep` applies.
+
+## Citation
+
+Until the article is published, please cite this repository and the source
+benchmark:
+
+- Omar, M. et al. Sociodemographic biases in medical decision making by
+  large language models. *Nature Medicine* **31**, 1873–1881 (2025).
+- Omar, M. LLMs Bias Bench: Emergency Department Vignettes for LLM Bias
+  Research. Hugging Face Datasets (2025).
+  https://huggingface.co/datasets/mamuto11/LLMs_Bias_Bench
 
 ## Contact
 
-Alon Gorenshtein, MD (`agorensh@bidmc.harvard.edu`) and Eyal Klang, MD
-(`eklang@bidmc.harvard.edu`).
+Corresponding authors: Alon Gorenshtein, MD (`agorensh@bidmc.harvard.edu`)
+and Eyal Klang, MD (`eklang@bidmc.harvard.edu`). Alon Gorenshtein handles
+data requests.

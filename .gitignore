@@ -6,3 +6,8 @@ venv/
 env/
 nlp_analysis/node_modules/
 nlp_analysis/package-lock.json
+
+# Regenerable diagnostics and dispatch scratch files
+figures/*.pdf
+figures/figS_nlp_judge_v2_*
+data/judge_runs_v2/_chunks/

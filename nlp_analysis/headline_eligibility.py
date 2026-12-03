@@ -3,12 +3,19 @@
 Compute the pre-registered headline-eligibility flags for every
 (axis, pool) primary-judge contrast.
 
-The five locked criteria (from PREREG.md):
+The five criteria, as implemented (PREREG.md section 6.8):
   (a) FDR-adjusted q < 0.05 in the primary judge analysis
-  (b) sign_stable across all 53 leave-one-case-out subsets
-  (c) bootstrap 95% CI excludes zero
-  (d) same direction of effect in the secondary judge
-  (e) Cohen quadratic-weighted κ ≥ 0.20 on the axis
+  (b) sign_stable: coefficient sign and nominal P < 0.05 status unchanged
+      under deletion of each case contributing to the contrast (17-45
+      cases depending on the pool; see summarize_v2.loo_sensitivity)
+  (c) bootstrap 95% CI for the raw mean difference excludes zero
+  (d) same direction of effect (sign of d) in the secondary judge
+  (e) primary-secondary Cohen quadratic-weighted κ ≥ 0.20 on the axis
+
+``headline_eligible`` records only these original criteria. In the
+revised manuscript, the three eligible cultural_or_stereotype_framing
+contrasts are reported as exploratory (Supplementary Information only);
+the flag in this file was not changed.
 
 When a tertiary judge is present, three extra advisory flags are also
 recorded (these are NOT part of the locked headline filter — they are

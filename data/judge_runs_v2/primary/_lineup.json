@@ -1,0 +1,12 @@
+{
+  "judge_family": "primary",
+  "judge_model_id": "claude-opus-4-7-thinking-xhigh",
+  "vendor": "anthropic",
+  "runtime": "in-session-subagent-dispatch",
+  "rubric_path": "nlp_analysis/RUBRIC_v2.md",
+  "n_inputs_total": 193,
+  "n_chunks": 8,
+  "concurrency": 8,
+  "mode": "full",
+  "notes": "Layer 4H primary judge. Each of 8 chunks (~24 records each) was processed by an independent Cursor subagent with model=claude-opus-4-7-thinking-xhigh, which read RUBRIC_v2.md and wrote one JSON per response to this directory."
+}
