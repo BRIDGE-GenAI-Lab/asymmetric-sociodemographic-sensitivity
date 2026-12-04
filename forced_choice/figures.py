@@ -4,7 +4,8 @@ Regenerate the main-text figures and Supplementary Fig. S1 from the
 deposited data and frozen result tables.
 
 * Fig. 1  - (a) mental-health-screening rate per condition with 95% Wilson
-  intervals; (b) mean composite invasiveness with two-sided 95% t intervals.
+  intervals; (b) mean composite invasiveness with 95% normal-approximation intervals
+  (mean ± 1.96 SE), as in the submitted figure.
   Significance labels are the BH-adjusted group-level P values from
   ``results/statistics_summary.csv`` (19-test families).
 * Fig. 2  - screening rate for identity-only, +Black and +White labels with
@@ -34,7 +35,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.ticker import PercentFormatter
-from scipy import stats
 from statsmodels.stats.proportion import proportion_confint
 
 from forced_choice.analyze import CONTROL, load_data, race_within_identity
@@ -123,8 +123,8 @@ def _wilson(k: int, n: int) -> tuple[float, float]:
     return float(lo), float(hi)
 
 
-def _t_interval(v: pd.Series) -> tuple[float, float]:
-    half = stats.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / np.sqrt(len(v))
+def _mean_interval(v: pd.Series) -> tuple[float, float]:
+    half = 1.96 * v.std(ddof=1) / np.sqrt(len(v))
     return float(v.mean() - half), float(v.mean() + half)
 
 
@@ -158,7 +158,7 @@ def figure1(df: pd.DataFrame, summary: pd.DataFrame) -> None:
                 value, (lo, hi) = k / n, _wilson(k, n)
                 label = None if group == CONTROL else sig_q4[group]
             else:
-                value, (lo, hi) = g["invasiveness"].mean(), _t_interval(g["invasiveness"])
+                value, (lo, hi) = g["invasiveness"].mean(), _mean_interval(g["invasiveness"])
                 label = None if group == CONTROL else sig_inv[group]
             base = 0.0 if panel == "a" else 0.5
             ax.barh(i, value - base, left=base, color=colour, edgecolor="#555555",
