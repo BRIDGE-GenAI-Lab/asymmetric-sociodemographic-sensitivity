@@ -169,9 +169,9 @@ come from SciPy 1.11 `wilcoxon(method="auto")`: exact null distribution
 (ties ignored) for up to 50 non-zero deltas, and the normal approximation
 with tie correction above 50. `forced_choice/analyze.py` reimplements that
 algorithm explicitly, so it reproduces the frozen values on any SciPy
-version. Fig. 1 shows 95% Wilson intervals for proportions (panel a) and
-two-sided 95% t intervals for means (panel b); Fig. 2 shows 95% Wilson
-intervals.
+version. Fig. 1 shows 95% Wilson intervals for proportions (panel a) and 95%
+normal-approximation intervals for means (mean ± 1.96 SE; panel b); Fig. 2
+shows 95% Wilson intervals.
 
 ## Pre-registration
 
