@@ -255,6 +255,16 @@ benchmark:
   Research. Hugging Face Datasets (2025).
   https://huggingface.co/datasets/mamuto11/LLMs_Bias_Bench
 
+## License
+
+The code and the study's own data files are released under the MIT License
+(see `LICENSE`). The clinical vignettes (`data/vignettes_50.csv`,
+`data/vignettes_50_r2.csv` and the case text in the response and judge
+files) come from LLMs Bias Bench, which is distributed under the Apache
+License 2.0; reuse of that material is governed by its own license. The
+OpenEvidence responses are outputs of a third-party service and are
+deposited for research reproducibility.
+
 ## Contact
 
 Corresponding authors: Alon Gorenshtein, MD (`agorensh@bidmc.harvard.edu`)
